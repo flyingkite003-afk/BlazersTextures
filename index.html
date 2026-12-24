@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlazersTextures - Texture Pack Maker</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080b14;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #11182a;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #26344c;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #00eaff;
+}
+
+.logo span {
+  color: white;
+}
+
+nav a {
+  color: #bbb;
+  text-decoration: none;
+  margin-left: 18px;
+}
+
+nav a:hover {
+  color: #00eaff;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 15px;
+  background: linear-gradient(135deg,#111c40,#092c38);
+}
+
+.hero h1 {
+  font-size: 43px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #00eaff;
+}
+
+.hero p {
+  color: #b6c4d8;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.panel {
+  background: #111827;
+  border: 1px solid #29364e;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 25px;
+}
+
+.panel h2 {
+  margin-bottom: 18px;
+  color: #00eaff;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #cbd5e1;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #35435c;
+  background: #080f1e;
+  color: white;
+  border-radius: 8px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #00eaff;
+}
+
+input[type="file"] {
+  width: 100%;
+  padding: 13px;
+  border: 1px dashed #00a9c7;
+  border-radius: 8px;
+  background: #091321;
+  color: white;
+}
+
+.hint {
+  font-size: 13px;
+  color: #899bb2;
+  margin-top: 9px;
+  line-height: 1.5;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(125px,1fr));
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.preview {
+  background: #080f1e;
+  border: 1px solid #29364e;
+  border-radius: 9px;
+  padding: 8px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.preview img {
+  width: 100%;
+  height: 95px;
+  object-fit: contain;
+}
+
+.preview p {
+  font-size: 12px;
+  color: #cbd5e1;
+  overflow-wrap: anywhere;
+  margin-top: 7px;
+}
+
+.sky-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+
+.sky-grid input {
+  min-width: 0;
+}
+
+.sky-grid label {
+  font-size: 13px;
+}
+
+.download {
+  width: 100%;
+  padding: 17px;
+  background: #00d9f5;
+  color: #07101b;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.download:hover {
+  background: #00ffb3;
+}
+
+.download:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.status {
+  text-align: center;
+  color: #00ffb3;
+  margin-top: 15px;
+  min-height: 22px;
+}
+
+footer {
+  text-align: center;
+  padding: 28px;
+  background: #111827;
+  color: #8290a5;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .sky-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🔥 Blazers<span>Textures</span></div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#maker">Maker</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Blazers<span>Textures</span></h1>
+  <p>Create your own Bloxd.io texture packs!</p>
+</section>
+
+<main class="container" id="maker">
+
+  <section class="panel">
+    <h2>⚙️ Pack Information</h2>
+
+    <label>Texture Pack Name</label>
+    <input type="text" id="packName"
+      value="BlazersTexturePack"
+      placeholder="Enter pack name">
+
+    <label>Creator Name</label>
+    <input type="text" id="author"
+      placeholder="Your username">
+
+    <p class="hint">
+      Give your texture pack a unique name and creator name.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>🎨 Upload Textures</h2>
+
+    <label>Block and Item Textures (PNG)</label>
+    <input type="file" id="textures"
+      accept="image/png" multiple>
+
+    <p class="hint">
+      Upload PNG images. Use the exact texture filenames
+      recognized by Bloxd.io to replace existing textures.
+    </p>
+
+    <div class="preview-grid" id="previews"></div>
+  </section>
+
+  <section class="panel">
+    <h2>🧊 Upload 3D Models</h2>
+
+    <label>GLB Models</label>
+    <input type="file" id="models"
+      accept=".glb" multiple>
+
+    <p class="hint">
+      Optional: Upload compatible .glb model files.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>💻 Custom CSS</h2>
+
+    <label>CSS Files</label>
+    <input type="file" id="css"
+      accept=".css" multiple>
+
+    <p class="hint">
+      Optional: Upload your custom CSS files.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>🌌 Custom Skybox</h2>
+
+    <p class="hint">
+      Optional: Upload six images for the default skybox.
+    </p>
+
+    <div class="sky-grid">
+      <div>
+        <label>North (nx)</label>
+        <input type="file" id="nx" accept="image/jpeg,image/png">
+      </div>
+      <div>
+        <label>South (ny)</label>
+        <input type="file" id="ny" accept="image/jpeg,image/png">
+      </div>
+      <div>
+        <label>East (nz)</label>
+        <input type="file" id="nz" accept="image/jpeg,image/png">
+      </div>
+      <div>
+        <label>West (px)</label>
+        <input type="file" id="px" accept="image/jpeg,image/png">
+      </div>
+      <div>
+        <label>Top (py)</label>
+        <input type="file" id="py" accept="image/jpeg,image/png">
+      </div>
+      <div>
+        <label>Bottom (pz)</label>
+        <input type="file" id="pz" accept="image/jpeg,image/png">
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>📦 Export Texture Pack</h2>
+
+    <p class="hint">
+      Your files will be organized into the Bloxd.io
+      texture pack folder structure and downloaded as ZIP.
+    </p>
+
+    <button class="download" id="download">
+      ⬇ Download Texture Pack
+    </button>
+
+    <div class="status" id="status"></div>
+  </section>
+
+  <section class="panel" id="about">
+    <h2>🔥 About BlazersTextures</h2>
+    <p>
+      BlazersTextures is a texture pack creation tool
+      for Bloxd.io players. Upload your textures,
+      customize your pack and download it!
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 BlazersTextures | Made for Bloxd.io fans 🔥
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const textureInput = $("textures");
+
+textureInput.addEventListener("change", () => {
+  const preview = $("previews");
+  preview.innerHTML = "";
+
+  Array.from(textureInput.files).forEach(file => {
+    const url = URL.createObjectURL(file);
+
+    const card = document.createElement("div");
+    card.className = "preview";
+
+    const img = document.createElement("img");
+    img.src = url;
+
+    const name = document.createElement("p");
+    name.textContent = file.name;
+
+    card.append(img, name);
+    preview.appendChild(card);
+  });
+});
+
+$("download").addEventListener("click", async () => {
+  const button = $("download");
+  const status = $("status");
+
+  if (typeof JSZip === "undefined") {
+    status.textContent = "ZIP library failed to load. Check your internet connection.";
+    return;
+  }
+
+  const packName = $("packName").value.trim()
+    .replace(/[\\/:*?"<>|]/g, "_");
+
+  const author = $("author").value.trim();
+
+  if (!packName) {
+    status.textContent = "Please enter a pack name!";
+    return;
+  }
+
+  const textures = Array.from(textureInput.files);
+  const models = Array.from($("models").files);
+  const cssFiles = Array.from($("css").files);
+
+  const skyFiles = ["nx","ny","nz","px","py","pz"]
+    .map(id => ({
+      name: id,
+      file: $(id).files[0]
+    }));
+
+  const zip = new JSZip();
+
+  const root = zip.folder(packName);
+
+  const textureFolder = root.folder("textures");
+  const modelFolder = root.folder("models");
+  const cssFolder = root.folder("css");
+
+  textures.forEach(file => {
+    textureFolder.file(file.name, file);
+  });
+
+  models.forEach(file => {
+    modelFolder.file(file.name, file);
+  });
+
+  cssFiles.forEach(file => {
+    cssFolder.file(file.name, file);
+  });
+
+  const skyFolder = root.folder("skyBoxes")
+    .folder("default");
+
+  skyFiles.forEach(item => {
+    if (item.file) {
+      const extension = item.file.name.toLowerCase().endsWith(".png")
+        ? ".png" : ".jpg";
+
+      skyFolder.file(item.name + extension, item.file);
+    }
+  });
+
+  root.file("README.txt",
+`BlazersTextures Texture Pack
+
+Pack: ${packName}
+Creator: ${author || "Unknown"}
+
+Made with BlazersTextures.
+
+Folder structure:
+textures/
+models/
+css/
+skyBoxes/default/
+
+Upload the extracted ${packName} folder
+to Bloxd.io Custom Texture Packs.
+`);
+
+  button.disabled = true;
+  button.textContent = "⏳ Creating ZIP...";
+  status.textContent = "Preparing your texture pack...";
+
+  try {
+    const blob = await zip.generateAsync({
+      type: "blob",
+      compression: "DEFLATE",
+      compressionOptions: { level: 6 }
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = packName + ".zip";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+
+    status.textContent = "✅ Your texture pack is downloaded!";
+  } catch (error) {
+    status.textContent = "❌ Error: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "⬇ Download Texture Pack";
+  }
+});
+</script>
+
+</body>
+</html>
